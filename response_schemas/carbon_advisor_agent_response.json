@@ -1,0 +1,62 @@
+{
+  "agent_name": "Carbon Advisor Agent",
+  "agent_id": "699ba9ef0e4b867d387118c3",
+  "description": "Analyzes the user's energy, transport, and waste emissions data to identify high-impact areas and generate actionable reduction recommendations tailored to food service operations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_co2e_kg": "number",
+    "energy_co2e_kg": "number",
+    "transport_co2e_kg": "number",
+    "waste_co2e_kg": "number",
+    "sustainability_score": "number",
+    "top_emission_sources": [
+      {
+        "source": "string",
+        "category": "string",
+        "co2e_kg": "number",
+        "percentage": "number"
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": "string",
+        "category": "string",
+        "title": "string",
+        "description": "string",
+        "estimated_co2e_savings_kg": "number",
+        "estimated_cost_savings": "string",
+        "difficulty": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "total_co2e_kg": 0,
+    "energy_co2e_kg": 0,
+    "transport_co2e_kg": 0,
+    "waste_co2e_kg": 0,
+    "sustainability_score": 0,
+    "top_emission_sources": [
+      {
+        "source": "sample string",
+        "category": "sample string",
+        "co2e_kg": 0,
+        "percentage": 0
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": "High, Medium, or Low",
+        "category": "Energy, Transport, or Waste",
+        "title": "sample string",
+        "description": "sample string",
+        "estimated_co2e_savings_kg": 0,
+        "estimated_cost_savings": "sample string",
+        "difficulty": "Easy, Medium, or Hard"
+      }
+    ],
+    "summary": "Brief overall analysis summary"
+  }
+}

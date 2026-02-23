@@ -1,0 +1,56 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "699ba9f0f6cebbdb6482c187",
+  "description": "Compiles emissions data, historical trends, and reduction recommendations into structured compliance-ready and marketing-friendly sustainability reports as downloadable PDFs",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "report_type": "string",
+    "executive_summary": "string",
+    "total_emissions_tonnes": "number",
+    "emissions_breakdown": [
+      {
+        "category": "string",
+        "co2e_tonnes": "number",
+        "percentage": "number",
+        "key_sources": "string"
+      }
+    ],
+    "trend_analysis": "string",
+    "reduction_progress": "string",
+    "recommendations_summary": "string",
+    "compliance_notes": "string",
+    "generated_date": "string",
+    "period_covered": "string"
+  },
+  "example_response": {
+    "report_title": "Title of the sustainability report",
+    "report_type": "Type of report: Compliance, Marketing, or Full",
+    "executive_summary": "Executive summary paragraph",
+    "total_emissions_tonnes": 0,
+    "emissions_breakdown": [
+      {
+        "category": "sample string",
+        "co2e_tonnes": 0,
+        "percentage": 0,
+        "key_sources": "sample string"
+      }
+    ],
+    "trend_analysis": "Narrative analysis of emission trends",
+    "reduction_progress": "Summary of reduction actions and their impact",
+    "recommendations_summary": "Summary of key recommendations for further reduction",
+    "compliance_notes": "Regulatory compliance alignment notes",
+    "generated_date": "Date the report was generated",
+    "period_covered": "Time period covered by the report"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

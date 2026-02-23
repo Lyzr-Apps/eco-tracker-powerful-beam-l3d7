@@ -1,0 +1,70 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "699ba9f0f6cebbdb6482c187",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": true,
+  "has_file_output": true,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "report_title": {
+        "type": "string",
+        "description": "Title of the sustainability report"
+      },
+      "report_type": {
+        "type": "string",
+        "description": "Type of report: Compliance, Marketing, or Full"
+      },
+      "executive_summary": {
+        "type": "string",
+        "description": "Executive summary paragraph"
+      },
+      "total_emissions_tonnes": {
+        "type": "number",
+        "description": "Total emissions in tonnes CO2e"
+      },
+      "emissions_breakdown": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "category": {"type": "string"},
+            "co2e_tonnes": {"type": "number"},
+            "percentage": {"type": "number"},
+            "key_sources": {"type": "string"}
+          },
+          "required": ["category", "co2e_tonnes", "percentage", "key_sources"],
+          "additionalProperties": false
+        },
+        "description": "Emissions breakdown by category"
+      },
+      "trend_analysis": {
+        "type": "string",
+        "description": "Narrative analysis of emission trends"
+      },
+      "reduction_progress": {
+        "type": "string",
+        "description": "Summary of reduction actions and their impact"
+      },
+      "recommendations_summary": {
+        "type": "string",
+        "description": "Summary of key recommendations for further reduction"
+      },
+      "compliance_notes": {
+        "type": "string",
+        "description": "Regulatory compliance alignment notes"
+      },
+      "generated_date": {
+        "type": "string",
+        "description": "Date the report was generated"
+      },
+      "period_covered": {
+        "type": "string",
+        "description": "Time period covered by the report"
+      }
+    },
+    "required": ["report_title", "report_type", "executive_summary", "total_emissions_tonnes", "emissions_breakdown", "trend_analysis", "reduction_progress", "recommendations_summary", "compliance_notes", "generated_date", "period_covered"],
+    "additionalProperties": false
+  }
+}

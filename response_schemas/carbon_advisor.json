@@ -1,0 +1,71 @@
+{
+  "agent_name": "Carbon Advisor Agent",
+  "agent_id": "699ba9ef0e4b867d387118c3",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "total_co2e_kg": {
+        "type": "number",
+        "description": "Total estimated CO2 equivalent emissions in kilograms"
+      },
+      "energy_co2e_kg": {
+        "type": "number",
+        "description": "CO2e from energy consumption in kg"
+      },
+      "transport_co2e_kg": {
+        "type": "number",
+        "description": "CO2e from transportation in kg"
+      },
+      "waste_co2e_kg": {
+        "type": "number",
+        "description": "CO2e from waste management in kg"
+      },
+      "sustainability_score": {
+        "type": "number",
+        "description": "Sustainability score from 0-100"
+      },
+      "top_emission_sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "source": {"type": "string"},
+            "category": {"type": "string"},
+            "co2e_kg": {"type": "number"},
+            "percentage": {"type": "number"}
+          },
+          "required": ["source", "category", "co2e_kg", "percentage"],
+          "additionalProperties": false
+        },
+        "description": "Top emission sources ranked by impact"
+      },
+      "recommendations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "priority": {"type": "string", "description": "High, Medium, or Low"},
+            "category": {"type": "string", "description": "Energy, Transport, or Waste"},
+            "title": {"type": "string"},
+            "description": {"type": "string"},
+            "estimated_co2e_savings_kg": {"type": "number"},
+            "estimated_cost_savings": {"type": "string"},
+            "difficulty": {"type": "string", "description": "Easy, Medium, or Hard"}
+          },
+          "required": ["priority", "category", "title", "description", "estimated_co2e_savings_kg", "estimated_cost_savings", "difficulty"],
+          "additionalProperties": false
+        },
+        "description": "Prioritized reduction recommendations"
+      },
+      "summary": {
+        "type": "string",
+        "description": "Brief overall analysis summary"
+      }
+    },
+    "required": ["total_co2e_kg", "energy_co2e_kg", "transport_co2e_kg", "waste_co2e_kg", "sustainability_score", "top_emission_sources", "recommendations", "summary"],
+    "additionalProperties": false
+  }
+}
